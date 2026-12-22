@@ -85,3 +85,23 @@ main {
 	cursor: pointer;
 	outline: none;
 }
+
+.gallows {
+	display: block;
+	margin: 0 auto 24px;
+}
+
+.base,
+.part {
+	fill: none;
+	stroke: #121213;
+	stroke-width: 4px;
+}
+
+.part {
+	display: none;
+}
+
+.part.show {
+	display: block;
+}

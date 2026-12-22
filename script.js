@@ -7,6 +7,7 @@ let correctLetterCount = 0
 
 const buttons = document.querySelectorAll('.key')
 const letters = document.querySelectorAll('.tile')
+const parts = document.querySelectorAll('.part')
 const restartBtn = document.getElementsByClassName('restart')[0]
 const errorLabel = document.getElementsByClassName('attempts')[0]
 
@@ -22,6 +23,7 @@ restartBtn.addEventListener('click', () => {
 
 const resetAll = () => {
 	inventedWord = WORDS[getRandomWordIndex(0, 19)]
+	parts.forEach(p => p.classList.remove('show'))
 	errorCount = 0
 	correctLetterCount = 0
 	buttons.forEach(b => {
@@ -47,25 +49,27 @@ const clickLetter = (btn, event) => {
 					letters[i].style.borderColor = '#26ff00'
 				}
 				if (correctLetterCount === 6) {
+					buttons.forEach(b => {
+						b.disabled = true
+					})
 					setTimeout(() => {
 						alert(`Ви перемогли! Загадане слово - ${inventedWord}`)
-						buttons.forEach(b => {
-							b.disabled = true
-						})
 					}, 50)
 				}
 			}
 		}
 	} else {
 		errorCount++
+		parts[errorCount - 1].classList.add('show')
 		errorLabel.textContent = `Помилки: ${errorCount} / 6`
 		btn.style.background = '#fd2020'
 
 		if (errorCount === 6) {
+			buttons.forEach(b => {
+				b.disabled = true
+			})
 			setTimeout(() => {
-				alert(
-					`Ви програли! Загадане слово було - ${inventedWord}. Програма загадала нове слово`
-				)
+				alert(`Ви програли! Загадане слово було - ${inventedWord}. Програма загадала нове слово`)
 				resetAll()
 			}, 50)
 		}
